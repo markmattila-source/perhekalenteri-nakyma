@@ -3,73 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perheen viikko – Viikko 34</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#f1f2ec; --surface:#ffffff; --border:#dfe2d6;
-    --ink:#24261f; --ink-dim:#6f7365; --muted:#93978a;
-    --accent:#2c5c48; --accent-tint:rgba(44,92,72,0.07);
-    --c1:#a8462e; --c1-tint:rgba(168,70,46,0.06);
-    --c2:#2f5f78; --c2-tint:rgba(47,95,120,0.06);
-    --c3:#8a6d1f; --c3-tint:rgba(138,109,31,0.06);
-    --c4:#3d2c5c; --c4-tint:rgba(61,44,92,0.06);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--ink);font-family:'Fraunces',serif;font-size:16px;line-height:1.65;padding:2rem 1.5rem;max-width:920px;margin:0 auto;}
-  .eyebrow{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem;}
-  .masthead{border-bottom:3px solid var(--accent);padding-bottom:1.4rem;margin-bottom:1.8rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;}
-  h1{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-0.02em;}
-  .date-range{font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--ink-dim);margin-top:0.5rem;}
-  .source-note{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);text-align:right;line-height:1.6;}
-
-  .summary{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:10px;padding:1.6rem;margin-bottom:2.2rem;}
-  .summary-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--accent);margin-bottom:1.1rem;}
-  .summary-day{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:0.65rem 0;border-bottom:1px solid var(--border);align-items:baseline;}
-  .summary-day:last-child{border-bottom:none;}
-  .summary-day .d{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;padding-top:0.15rem;}
-  .summary-day .items{font-size:0.92rem;color:var(--ink);}
-  .summary-day .items span{white-space:nowrap;}
-  .who{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;}
-
-  .child{margin-bottom:2.4rem;border-left:3px solid var(--line-color,var(--border));padding-left:1.4rem;}
-  .child-name{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:0.55rem;}
-  .dot{width:0.6rem;height:0.6rem;border-radius:50%;display:inline-block;}
-  .child-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:1.2rem;}
-  .child-grid.single{grid-template-columns:1fr;}
-  @media(max-width:680px){.child-grid{grid-template-columns:1fr;} .masthead{align-items:flex-start;} .source-note{text-align:left;}}
-
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.3rem 1.4rem;min-width:0;}
-  .card-title{font-family:'DM Mono',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;}
-
-  .event{display:flex;gap:0.85rem;padding:0.55rem 0;border-bottom:1px solid var(--border);align-items:baseline;}
-  .event:last-child{border-bottom:none;}
-  .event .when{font-family:'DM Mono',monospace;font-size:0.76rem;color:var(--ink-dim);white-space:nowrap;min-width:5.6rem;}
-  .event .what{font-size:0.92rem;}
-  .event .where{color:var(--ink-dim);font-size:0.86rem;}
-
-  .grp{margin-bottom:1rem;}
-  .grp:last-child{margin-bottom:0;}
-  .grp-label{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
-  .grp ul{list-style:none;}
-  .timetable-full{margin-top:1rem;padding-top:0.7rem;border-top:1px solid var(--border);}
-  .timetable-full .ttl{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
-  .timetable-full .tt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
-  .timetable-full table{border-collapse:collapse;width:100%;font-size:0.64rem;color:var(--ink-dim);}
-  .timetable-full th,.timetable-full td{padding:0.25rem 0.4rem;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap;}
-  .timetable-full th{font-family:'DM Mono',monospace;font-weight:500;color:var(--muted);text-transform:uppercase;font-size:0.58rem;}
-  .timetable-full td:first-child,.timetable-full th:first-child{text-align:left;color:var(--muted);font-family:'DM Mono',monospace;position:sticky;left:0;background:var(--surface);z-index:1;box-shadow:1px 0 0 var(--border);}
-  .timetable-full tr.tt-break td{color:var(--muted);opacity:0.6;font-style:italic;}
-  .timetable-full tr:last-child td{border-bottom:none;}
-  .grp li{font-size:0.9rem;padding:0.3rem 0;line-height:1.55;}
-  .grp li::before{content:"–";color:var(--muted);margin-right:0.5rem;}
-
-  .badge-new{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;background:var(--accent-tint);color:var(--accent);padding:0.15rem 0.45rem;border-radius:4px;margin-left:0.4rem;text-transform:uppercase;}
-  .badge-koe{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;background:var(--c1-tint);color:var(--c1);padding:0.15rem 0.45rem;border-radius:4px;margin-right:0.5rem;text-transform:uppercase;}
-
-  footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--border);font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);line-height:1.8;}
-</style>
-</head>
 <title>Vincent – Viikko 50</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
 <style>
@@ -138,22 +71,47 @@
 </style>
 </head>
 <body>
-  <div class="masthead"><div><div class="eyebrow">Oma viikko</div><h1>Vincent</h1><div class="date-range">Ma 7.12. – Su 13.12.2026</div></div></div>
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">Oma viikko</div>
+      <h1>Vincent</h1>
+      <div class="date-range">Ma 7.12. – Su 13.12.2026</div>
+    </div>
+    
+  </div>
+
   <div class="child" style="--line-color:var(--c2)">
     <div class="child-name" style="color:var(--c2)"><span class="dot" style="background:var(--c2)"></span>Vincent</div>
     <div class="child-grid">
       <div class="card">
         <div class="card-title">🏀⚽ Harrastukset</div>
-        <div class="event"><span class="when">Ma 7.12. 15:30–17:00</span><span class="what">Jalkapallo, PPJ Laru 2016: PPJ L16 sisäkauden treenit SINIVALKO<br><span class="where">Ruukinlahti nap TN, Lauttasaarentie 51, 00200 Helsinki</span></span></div><div class="event"><span class="when">Ti 8.12. 18:30–19:45</span><span class="what">Koripallo, Pojat 2016 joukkue: MU11/2D ToPoLa Liila @ MaSu 2016<br><span class="where">Suutarinkylän peruskoulu (ent. Töyrynummen ala-aste), Töyrynummentie 8, 00740 Helsinki</span></span></div><div class="event"><span class="when">To 10.12. 15:00–16:45</span><span class="what">Jalkapallo, Taitokoulut: Taitokoulu 2016 -syntyneet Hallikausi 2026-2027<br><span class="where">Intersport Areena TN, Hyväntoivonkatu 1, 00220 HELSINKI</span></span></div><div class="event"><span class="when">Su 13.12. 10:45–12:30</span><span class="what">Jalkapallo, PPJ Laru 2016: Talviliiga Laru Sininen<br><span class="where">Intersport Areena TN, Hyväntoivonkatu 1, 00220 HELSINKI</span></span></div>
+        <div class="event"><span class="when">Ma 15:30–17:00</span><span class="what">Jalkapallo, PPJ Laru 2016: PPJ L16 sisäkauden treenit SINIVALKO<br><span class="where">Ruukinlahti nap TN, Lauttasaarentie 51, 00200 Helsinki</span></span></div><div class="event"><span class="when">Ti 18:30–19:45</span><span class="what">Koripallo, Pojat 2016 joukkue: MU11/2D ToPoLa Liila @ MaSu 2016<br><span class="where">Suutarinkylän peruskoulu (ent. Töyrynummen ala-aste), Töyrynummentie 8, 00740 Helsinki</span></span></div><div class="event"><span class="when">To 15:00–16:45</span><span class="what">Jalkapallo, Taitokoulut: Taitokoulu 2016 -syntyneet Hallikausi 2026-2027<br><span class="where">Intersport Areena TN, Hyväntoivonkatu 1, 00220 HELSINKI</span></span></div><div class="event"><span class="when">Su 10:45–12:30</span><span class="what">Jalkapallo, PPJ Laru 2016: Talviliiga Laru Sininen<br><span class="where">Intersport Areena TN, Hyväntoivonkatu 1, 00220 HELSINKI</span></span></div>
       </div>
       <div class="card">
         <div class="card-title">🎒 Koulu</div>
-        <div class="grp"><div class="grp-label">Muuta tällä viikolla</div><ul><li>Ingen veckoinfo från Wilma sparad för denna vecka ännu.</li></ul></div>
-        <div class="timetable-full"><div class="ttl">🕐 Lukujärjestys (kiinteä)</div><div class="tt-scroll"><table><tr><th>Tid</th><th>Må</th><th>Ti</th><th>On</th><th>To</th><th>Fr</th></tr><tr><td>8:15–9:00</td><td>FI (Johanna/Anna/Julia)</td><td>X</td><td>–</td><td>EN (Emma)</td><td>–</td></tr><tr><td>9:00–9:45</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr class="tt-break"><td>9:45–10:00</td><td colspan="5">rast</td></tr><tr><td>10:00–10:45</td><td>RE/LIVS</td><td>MU (Petra)</td><td>X</td><td>X</td><td>X</td></tr><tr class="tt-break"><td>10:45–11:10</td><td colspan="5">rast</td></tr><tr class="tt-break"><td>11:10–11:30</td><td colspan="5">lunch</td></tr><tr><td>11:30–12:15</td><td>X</td><td>GY</td><td>SLÖJD</td><td>X</td><td>X</td></tr><tr><td>12:15–13:00</td><td>X</td><td>GY</td><td>SLÖJD</td><td>X</td><td>FI (Johanna/Anna/Julia)</td></tr><tr><td>13:00–13:15</td><td>rast</td><td>–</td><td>rast</td><td>–</td><td>–</td></tr><tr><td>13:15–14:00</td><td>EN (Emma)</td><td>–</td><td>X</td><td>–</td><td>–</td></tr></table></div></div>
+        <div class="grp"><div class="grp-label">Tiedote</div><ul><li>Tämän viikon tiedote ei ole vielä saapunut</li></ul></div><div class="timetable-full"><div class="ttl">🕐 Lukujärjestys (kiinteä)</div><div class="tt-scroll"><table><tr><th>Aika</th><th>Mån</th><th>Tis</th><th>Ons</th><th>Tor</th><th>Fre</th></tr><tr><td>8:15–9:00</td><td>FI (Johanna/Anna/Julia)</td><td>X</td><td>–</td><td>EN (Emma)</td><td>–</td></tr><tr><td>9:00–9:45</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr class="tt-break"><td>9:45–10:00</td><td colspan="5">rast</td></tr><tr><td>10:00–10:45</td><td>RE/LIVS</td><td>MU (Petra)</td><td>X</td><td>X</td><td>X</td></tr><tr class="tt-break"><td>10:45–11:10</td><td colspan="5">rast</td></tr><tr class="tt-break"><td>11:10–11:30</td><td colspan="5">lunch</td></tr><tr><td>11:30–12:15</td><td>X</td><td>GY</td><td>SLÖJD</td><td>X</td><td>X</td></tr><tr><td>12:15–13:00</td><td>X</td><td>GY</td><td>SLÖJD</td><td>X</td><td>FI (Johanna/Anna/Julia)</td></tr><tr><td>13:00–13:15</td><td>rast</td><td>–</td><td>rast</td><td>–</td><td>–</td></tr><tr><td>13:15–14:00</td><td>EN (Emma)</td><td>–</td><td>X</td><td>–</td><td>–</td></tr></table></div></div>
       </div>
     </div>
   </div>
-  <div class="child" style="--line-color:var(--c2)"><div class="child-grid single"><div class="card"><div class="card-title">📖 Lukusuunnitelma</div><div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Engelska-prov — 10.12.</div><ul><li>Lö 5.12.–Sö 6.12.: repetera tidigare kapitel (inferred: ”repetition + kapitel 12” enligt läxlistan)</li><li>Må 7.12.: kapitel 12 — läs och öva orden</li><li>Ti 8.12.: självständighetsfest-dag, ingen tid — bara kort ordrepetition vid behov</li><li>Ons 9.12.: sista repetitionen av ord och kapitel 12</li><li>To 10.12. (provdag): kort repetition på morgonen</li></ul></div><div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Matematik-prov — 11.12.</div><ul><li>Inget specifikt provinnehåll angivet — möjligt område (inferred från läxor): geometri kap. 40–42 (spegling, symmetri)</li><li>Lö–Sö: gå igenom kap. 40–42</li><li>Må 7.12.: öva spegling</li><li>To 10.12.: öva symmetri, repetera svåra uppgifter</li><li>Fre 11.12. (provdag): kort repetition på morgonen</li></ul></div><div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Omgivningslära-prov — 16.12.</div><ul><li>Möjligt innehåll (inferred från läxor): Bondgården + Finlands självständighet</li><li>Fre 11.12.–Sö 13.12.: läs Bondgården och gör korta anteckningar</li><li>Må 14.12.: Finlands självständighet — läs och sammanfatta</li><li>Ti 15.12.: förhör varandra, repetera svåra delar</li><li>Ons 16.12. (provdag): kort repetition på morgonen</li></ul></div></div></div></div>
-  <div class="child" style="--line-color:var(--c2)"><div class="child-grid single"><div class="card"><div class="card-title">🗓️ Tulossa</div><div class="event"><span class="when">10.12.</span><span class="what"><span class=badge-koe>koe</span>Engelska-prov</span></div><div class="event"><span class="when">11.12.</span><span class="what"><span class=badge-koe>koe</span>Matematik-prov</span></div><div class="event"><span class="when">14.12.</span><span class="what">Klasslärarvecka (LA-gruppen): skoldag kl. 9–13 (14.–16.12 och 18.12)</span></div><div class="event"><span class="when">16.12.</span><span class="what"><span class=badge-koe>koe</span>Omgivningslära-prov</span></div><div class="event"><span class="when">17.12.</span><span class="what">Julfest kl. 8.30–9.30 (2 gäster/elev), skoldag 8.15–13.00 — åk 4 visar några självständighetsdanser</span></div><div class="event"><span class="when">19.12.</span><span class="what">Skoldag kl. 9–12 (lördag)</span></div><div class="event"><span class="when">20.12.</span><span class="what">Jullov 20.12.2026–6.1.2027</span></div><div class="event"><span class="when">7.1.</span><span class="what">Vårterminen börjar</span></div><div class="event"><span class="when">2.2.</span><span class="what">Öppet hus kl. 17–19</span></div><div class="event"><span class="when">2.2.</span><span class="what">Öppet hus i nya skolan kl. 17–19</span></div></div></div></div>
+  <div class="child" style="--line-color:var(--c2)">
+    <div class="child-grid single">
+      <div class="card">
+        <div class="card-title">📖 Lukusuunnitelma</div>
+        <div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Engelska — To 10.12.</div><ul><li>Sö 6.12.: repetera engelska kapitel 12 (ord + text)</li><li>Må 7.12.: gå igenom tidigare kapitel (repetition) och öva ord</li><li>Ti 8.12.: självständighetsfest — ingen tid, bara 5 min ordrepetition</li><li>Ons 9.12.: sen skolstart (kl. 10) — gör kapitel 12-övningar på förmiddagen</li><li>To 10.12. (provdag): kort repetition på morgonen</li></ul></div><div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Matematik — Pe 11.12.</div><ul><li>Sö 6.12.: geometri kap. 40–42 (spegling, symmetri) — läs igenom och gör några uppgifter</li><li>Må 7.12.: fortsätt med geometri, öva spegling</li><li>Ti 8.12.: självständighetsfest — hoppa över</li><li>Ons 9.12.: gör repetitionsuppgifter, markera det som är svårt</li><li>To 10.12.: sista repetition efter engelskaprovet — lätt, 15 min</li><li>Fre 11.12. (provdag): kort repetition på morgonen</li></ul></div><div class="grp"><div class="grp-label"><span class="badge-koe">koe</span>Omgivningslära — Ke 16.12.</div><ul><li>Inget specifikt provinnehåll angivet — enligt veckoläxan (ännu ej bekräftat): Bondgården + Finlands självständighet</li><li>Börja repetera efter matematik- och engelskaproven (fr 11.12.)</li><li>Lö–Sö 12.–13.12.: läs igenom Bondgården</li><li>Må 14.12.: Finlands självständighet (klasslärarvecka, skoldag 9–13)</li><li>Ti 15.12.: sammanfatta båda delarna med egna ord</li><li>Ons 16.12. (provdag): kort repetition på morgonen</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="child" style="--line-color:var(--c2)">
+    <div class="child-grid single">
+      <div class="card">
+        <div class="card-title">🗓️ Tulossa</div>
+        <div class="event"><span class="when">10.12.</span><span class="what"><span class="badge-koe">koe</span>Engelska-prov</span></div><div class="event"><span class="when">11.12.</span><span class="what"><span class="badge-koe">koe</span>Matematik-prov</span></div><div class="event"><span class="when">14.12.</span><span class="what">Klasslärarvecka (LA-gruppen): skoldag kl. 9–13 (14.–16.12 och 18.12)</span></div><div class="event"><span class="when">16.12.</span><span class="what"><span class="badge-koe">koe</span>Omgivningslära-prov</span></div><div class="event"><span class="when">17.12.</span><span class="what">Julfest kl. 8.30–9.30 (2 gäster/elev), skoldag 8.15–13.00 — åk 4 visar några självständighetsdanser</span></div><div class="event"><span class="when">19.12.</span><span class="what">Skoldag kl. 9–12 (lördag)</span></div><div class="event"><span class="when">20.12.</span><span class="what">Jullov 20.12.2026–6.1.2027</span></div><div class="event"><span class="when">7.1.2027</span><span class="what">Vårterminen börjar</span></div><div class="event"><span class="when">2.2.2027</span><span class="what">Öppet hus i nya skolan kl. 17–19</span></div>
+      </div>
+    </div>
+  </div>
 
-</body></html>
+  <footer>Päivitetty 2026-12-06 19:45</footer>
+
+</body>
+</html>
